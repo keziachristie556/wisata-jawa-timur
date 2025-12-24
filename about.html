@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami - Wisata Jawa Timur</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* --- RESET & VARIABLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            
+            --bg-body: #f0f3f8;
+            --bg-card: #ffffff;
+            --bg-input: #f9fbff;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --border-color: #eeeeee;
+            --shadow: 0 10px 40px rgba(0,0,0,0.08);
+            
+            --radius-card: 30px;
+            --radius-btn: 50px;
+        }
+
+        /* --- DARK MODE CONFIGURATION --- */
+        body.dark-mode {
+            --bg-body: #0f172a !important;      
+            --bg-card: #1e293b !important;      
+            --bg-input: #334155 !important;     
+            --text-main: #f8fafc !important;    
+            --text-muted: #cbd5e1 !important;   
+            --border-color: #334155 !important; 
+            --shadow: 0 10px 40px rgba(0,0,0,0.5) !important;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* --- NAVBAR STYLE (IDENTIK DENGAN INDEX) --- */
+        nav {
+            background: linear-gradient(90deg, #5b75e7 0%, #764ba2 100%);
+            padding: 15px 0;
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        nav .nav-container {
+            max-width: 1280px; margin: 0 auto; padding: 0 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        nav .logo {
+            color: white; font-size: 1.4rem; font-weight: 800;
+            display: flex; align-items: center; gap: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-decoration: none;
+        }
+
+        nav ul.nav-links {
+            list-style: none; display: flex; gap: 2rem; align-items: center;
+            margin: 0 auto; 
+        }
+
+        nav ul.nav-links li a {
+            color: rgba(255, 255, 255, 0.9); text-decoration: none;
+            font-weight: 600; font-size: 0.95rem; transition: 0.3s;
+        }
+        nav ul.nav-links li a:hover, nav ul.nav-links li a.active { color: white; opacity: 1; }
+
+        .nav-actions { display: flex; align-items: center; gap: 12px; }
+
+        /* Tombol Navbar */
+        .btn-lang, .btn-theme {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: white; border-radius: 50px; cursor: pointer; transition: 0.3s;
+        }
+        .btn-lang { padding: 6px 16px; font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 5px; }
+        .btn-theme { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+        .btn-theme i { color: #facc15; font-size: 1.1rem; }
+        .btn-lang:hover, .btn-theme:hover { background: rgba(255, 255, 255, 0.25); border-color: white; }
+
+        .btn-login {
+            background: white; color: #5b75e7; 
+            padding: 8px 24px; border-radius: 50px;
+            font-weight: 800; font-size: 0.95rem; text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: 0.3s;
+        }
+        .btn-login:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(0,0,0,0.2); }
+
+        /* --- DROPDOWN & MENU LOGIC --- */
+        .lang-dropdown, .user-dropdown { position: relative; display: inline-block; }
+        
+        .lang-drop-list, .profile-menu {
+            display: none; position: absolute; top: 120%; right: 0;
+            background-color: #ffffff; min-width: 120px; box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            border-radius: 12px; padding: 10px 0; z-index: 2000; border: 1px solid rgba(0,0,0,0.1); animation: fadeIn 0.2s;
+        }
+        
+        .lang-dropdown:hover .lang-drop-list { display: block; }
+        
+        .lang-drop-list a, .profile-menu a { 
+            color: #333 !important; padding: 8px 16px; text-decoration: none; 
+            display: block; font-size: 0.9rem; font-weight: 500; transition: 0.2s; 
+        }
+        .lang-drop-list a:hover, .profile-menu a:hover { background-color: #f0f3f8; color: #5b75e7 !important; }
+        
+        .profile-pill {
+            display: flex; align-items: center; gap: 12px; background: rgba(0, 0, 0, 0.2); 
+            border: 1px solid rgba(255, 255, 255, 0.3); padding: 4px; padding-right: 20px;
+            border-radius: 50px; cursor: pointer; transition: 0.3s;
+        }
+        .profile-pill:hover { background: rgba(0, 0, 0, 0.4); border-color: rgba(255, 255, 255, 0.8); }
+        .nav-avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid #ffffff; }
+        .nav-username { color: white; font-size: 0.9rem; font-weight: 500; max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .nav-arrow { color: rgba(255, 255, 255, 0.7); font-size: 0.7rem; }
+
+        .profile-menu { min-width: 200px; }
+        .profile-menu.show { display: block; }
+        
+        .profile-menu::before, .lang-drop-list::before {
+            content: ""; position: absolute; top: -8px; right: 20px; width: 15px; height: 15px;
+            background: white; transform: rotate(45deg); border-left: 1px solid #f0f0f0; border-top: 1px solid #f0f0f0;
+        }
+
+        /* --- HERO SECTION (SAMA DENGAN INDEX) --- */
+        .hero {
+            position: relative;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('assets/candi_borobudur.jpg');
+            background-size: cover; background-position: center;
+            height: 80vh; min-height: 500px;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; color: white;
+            margin-top: 0; 
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            margin-bottom: 4rem;
+        }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 1rem; text-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .hero p { font-size: 1.2rem; opacity: 0.9; margin-bottom: 2rem; max-width: 700px; }
+
+        /* --- ABOUT CONTENT --- */
+        .about-container { max-width: 1200px; margin: 0 auto; padding: 0 2rem 4rem 2rem; }
+        
+        .section-title { 
+            text-align: center; margin-bottom: 2.5rem; font-size: 2rem; 
+            font-weight: 700; color: var(--text-main); 
+        }
+
+        .about-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem; margin-bottom: 5rem;
+        }
+
+        .info-card {
+            background: var(--bg-card); padding: 2.5rem;
+            border-radius: var(--radius-card); box-shadow: var(--shadow);
+            transition: transform 0.3s; border: 1px solid var(--border-color);
+            text-align: center;
+        }
+        .info-card:hover { transform: translateY(-10px); border-color: var(--primary); }
+        .info-icon { font-size: 3rem; color: var(--primary); margin-bottom: 1.5rem; display: inline-block; }
+        .info-card h3 { color: var(--text-main); margin-bottom: 1rem; font-weight: 600; font-size: 1.3rem; }
+        .info-card p { color: var(--text-muted); line-height: 1.7; font-size: 0.95rem; }
+
+        /* Visi Misi */
+        .vision-mission-section {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+            margin-bottom: 5rem; align-items: center;
+        }
+        .vm-card {
+            background: var(--bg-card); padding: 3rem; border-radius: var(--radius-card);
+            box-shadow: var(--shadow); border: 1px solid var(--border-color);
+            height: 100%; transition: 0.3s;
+        }
+        .vm-card:hover { transform: scale(1.02); }
+        .vm-title { font-size: 1.8rem; font-weight: 700; color: var(--primary); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 15px; }
+        .vm-list { list-style: none; padding: 0; }
+        .vm-list li { margin-bottom: 15px; display: flex; align-items: flex-start; gap: 12px; color: var(--text-muted); font-size: 1rem; }
+        .vm-list li i { color: var(--secondary); margin-top: 5px; }
+        .vm-text { color: var(--text-muted); font-size: 1.05rem; line-height: 1.8; }
+
+        /* Team Section */
+        .team-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem; margin-top: 3rem;
+        }
+        .team-card {
+            background: var(--bg-card); border-radius: var(--radius-card);
+            overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--border-color);
+            transition: 0.3s; text-align: center; padding: 2.5rem 1.5rem;
+        }
+        .team-card:hover { transform: translateY(-10px); }
+        
+        .team-img-wrapper {
+            width: 120px; height: 120px; margin: 0 auto 1.5rem auto;
+            border-radius: 50%; overflow: hidden; border: 4px solid var(--bg-body);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .team-img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .team-name { font-size: 1.3rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.3rem; }
+        .team-role { color: var(--primary); font-weight: 600; font-size: 0.9rem; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 1px; }
+        .team-bio { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+        
+        .team-social { display: flex; justify-content: center; gap: 15px; }
+        .team-social a { 
+            width: 40px; height: 40px; background: var(--bg-body); color: var(--text-muted);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            transition: 0.3s; text-decoration: none; font-size: 1.2rem;
+        }
+        .team-social a:hover { transform: translateY(-3px); color: white; }
+        .team-social a.wa:hover { background: #25D366; }
+        .team-social a.fb:hover { background: #1877F2; }
+        .team-social a.ig:hover { background: #E4405F; }
+
+        /* Stats */
+        .stats {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem; margin-top: 5rem;
+        }
+        .stat-card {
+            background: var(--gradient); color: white;
+            padding: 2rem; border-radius: var(--radius-card);
+            text-align: center; transition: transform 0.3s;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        .stat-card:hover { transform: scale(1.05); }
+        .stat-card .number { font-size: 3rem; font-weight: 800; margin-bottom: 0.5rem; text-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .stat-card .label { font-size: 1rem; font-weight: 500; opacity: 0.9; }
+
+        /* Dark Mode Overrides */
+        body.dark-mode .info-card, body.dark-mode .vm-card, body.dark-mode .team-card { 
+            background: #1e293b; border-color: #334155; 
+        }
+        body.dark-mode .team-img-wrapper { border-color: #0f172a; }
+
+        /* --- FOOTER MODERN (TRANSPARAN) --- */
+        .footer-section {
+            background: linear-gradient(135deg, rgba(82, 102, 226, 0.85), rgba(118, 75, 162, 0.92)),
+                        url('assets/candi_borobudur.jpg');
+            background-size: cover; background-position: bottom center; background-attachment: fixed;
+            color: white; padding-top: 5rem; margin-top: 8rem; position: relative;
+        }
+
+        .footer-container {
+            max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+            display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 3rem; text-align: left;
+        }
+
+        .footer-col h3 {
+            font-size: 1.4rem; margin-bottom: 1.5rem; font-weight: 700; color: #fff;
+            position: relative; display: inline-block; padding-bottom: 10px;
+        }
+        .footer-col h3::after {
+            content: ''; position: absolute; left: 0; bottom: 0;
+            width: 40px; height: 4px; background: white; border-radius: 2px;
+        }
+
+        .footer-col p { color: #e0e0e0; margin-bottom: 1.5rem; line-height: 1.8; font-size: 0.95rem; }
+
+        .footer-links { list-style: none; padding: 0; }
+        .footer-links li { margin-bottom: 0.8rem; display: flex; align-items: center; gap: 8px; }
+        .footer-links li::before { content: '•'; color: white; font-size: 1.2rem; line-height: 0; }
+        .footer-links a { color: #e0e0e0; text-decoration: none; transition: 0.3s; font-size: 0.95rem; }
+        .footer-links a:hover { color: #fff; transform: translateX(5px); }
+
+        .contact-info { list-style: none; padding: 0; }
+        .contact-info li { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 1.2rem; color: #e0e0e0; font-size: 0.95rem; }
+        .contact-info i { margin-top: 4px; }
+
+        .social-links { display: flex; gap: 12px; }
+        .social-icon {
+            width: 40px; height: 40px;
+            border: 1px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.1);
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: white; text-decoration: none; transition: 0.3s;
+        }
+        .social-icon:hover { background: white; color: #764ba2; transform: translateY(-3px); }
+
+        .footer-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .footer-gallery img {
+            width: 100%; height: 70px; object-fit: cover;
+            border-radius: 6px; cursor: pointer; transition: 0.3s; border: 2px solid transparent;
+        }
+        .footer-gallery img:hover { transform: scale(1.1); border-color: white; z-index: 10; }
+
+        .footer-bottom {
+            background: rgba(0, 0, 0, 0.3); text-align: center;
+            padding: 1.5rem; margin-top: 4rem; border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .footer-bottom p { font-size: 0.9rem; color: #ccc; margin: 0; }
+
+        @media (max-width: 900px) {
+            nav .nav-container { flex-direction: column; gap: 1rem; }
+            nav ul { flex-wrap: wrap; justify-content: center; }
+            .nav-links { display: none; }
+            .profile-pill { padding-right: 10px; }
+            .profile-text { display: none; }
+            .footer-container, .vision-mission-section { grid-template-columns: 1fr; }
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo"><i class="fas fa-tree"></i> Wisata Jawa Timur</a>
+    
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="destinasi.html">Destinasi</a></li>
+                <li><a href="kegiatan.html">Events</a></li>
+                <li><a href="informasi.html">Info</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+            </ul>
+    
+            <div class="nav-actions">
+                
+                <div class="lang-dropdown">
+                    <button class="btn-lang">
+                        <span id="currentLang">EN</span> <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i>
+                    </button>
+                    <div class="lang-drop-list">
+                        <a href="#" onclick="changeLanguage('id'); return false;">Indonesia</a>
+                        <a href="#" onclick="changeLanguage('en'); return false;">English</a>
+                    </div>
+                </div>
+    
+                <button class="btn-theme" onclick="toggleTheme()" id="themeBtn">
+                    <i class="fas fa-sun"></i>
+                </button>
+    
+                <a href="login.html" id="loginBtn" class="btn-login" onclick="simulasiLogin(event)">Login</a>
+    
+                <div id="userProfile" class="user-dropdown" style="display: none;">
+                    <div class="profile-pill" onclick="toggleProfile()">
+                        <img src="https://ui-avatars.com/api/?name=Adam+Zuhruf&background=random" class="nav-avatar" alt="User">
+                        <span class="nav-username">MIB_055_Adam Zuhruf</span>
+                        <i class="fas fa-caret-down nav-arrow"></i>
+                    </div>
+                    
+                    <div id="myProfileMenu" class="profile-menu">
+                        <a href="profile.html"><i class="fas fa-user"></i> Profil Saya</a>
+                        <a href="profile.html#favorites" onclick="if(window.location.pathname.includes('profile.html')) { showSection('favorites'); toggleProfile(); return false; }">
+                            <i class="fas fa-heart"></i> Favorit Saya
+                        </a>
+                        <a href="profile.html#settings" onclick="if(window.location.pathname.includes('profile.html')) { showSection('settings'); toggleProfile(); return false; }">
+                            <i class="fas fa-cog"></i> Pengaturan
+                        </a>
+                        <hr style="border:0; border-top:1px solid #eee; margin:5px 0;">
+                        <a href="#" onclick="logoutUser(); return false;" style="color:red;">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </div>
+                </div>
+    
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1>Tentang Jawa Timur</h1>
+            <p>Provinsi dengan Keberagaman Wisata yang Luar Biasa</p>
+        </div>
+    </header>
+
+    <div class="about-container">
+        
+        <div class="about-grid">
+            <div class="info-card">
+                <i class="fas fa-history info-icon"></i>
+                <h3 data-lang="about_history">Sejarah & Budaya</h3>
+                <p data-lang="about_history_desc">Pusat Kerajaan Majapahit yang legendaris, menyimpan banyak peninggalan candi kuno dan situs bersejarah yang masih terjaga.</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-mountain info-icon"></i>
+                <h3 data-lang="about_nature">Keindahan Alam</h3>
+                <p data-lang="about_nature_desc">Dari Bromo yang ikonik hingga Kawah Ijen dengan api birunya, serta pantai-pantai eksotis di pesisir selatan.</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-utensils info-icon"></i>
+                <h3 data-lang="about_food">Kuliner Khas</h3>
+                <p data-lang="about_food_desc">Surga kuliner dengan Rawon, Soto Lamongan, dan Rujak Cingur yang siap memanjakan lidah setiap wisatawan.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Visi & Misi Kami</h2>
+        <div class="vision-mission-section">
+            <div class="vm-card">
+                <div class="vm-title"><i class="fas fa-eye"></i> Visi</div>
+                <p class="vm-text">
+                    "Menjadi platform pariwisata digital terdepan yang memperkenalkan keindahan, budaya, dan kearifan lokal Jawa Timur ke mata dunia, serta menjadi panduan utama bagi wisatawan lokal maupun mancanegara."
+                </p>
+            </div>
+            <div class="vm-card">
+                <div class="vm-title"><i class="fas fa-bullseye"></i> Misi</div>
+                <ul class="vm-list">
+                    <li><i class="fas fa-check-circle"></i> Menyediakan informasi destinasi wisata yang akurat, lengkap, dan terkini.</li>
+                    <li><i class="fas fa-check-circle"></i> Mempromosikan pariwisata berkelanjutan dan ramah lingkungan.</li>
+                    <li><i class="fas fa-check-circle"></i> Memberikan pengalaman pengguna yang mudah, cepat, dan menyenangkan.</li>
+                    <li><i class="fas fa-check-circle"></i> Mendukung UMKM dan ekonomi lokal di sekitar objek wisata.</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2 class="section-title">Tim Pengembang</h2>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">Orang-orang berdedikasi di balik Wisata Jawa Timur</p>
+        
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-img-wrapper">
+                    <img src="https://ui-avatars.com/api/?name=Adam+Zuhruf&background=667eea&color=fff&size=128" alt="Adam" class="team-img">
+                </div>
+                <h3 class="team-name">Adam Zuhruf</h3>
+                <div class="team-role">Lead Developer</div>
+                <p class="team-bio">Pengembang web dengan passion tinggi terhadap teknologi dan pariwisata. Bertanggung jawab atas arsitektur sistem.</p>
+                <div class="team-social">
+                    <a href="#" class="wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="ig" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="team-img-wrapper">
+                    <img src="https://ui-avatars.com/api/?name=Sarah+Putri&background=764ba2&color=fff&size=128" alt="Sarah" class="team-img">
+                </div>
+                <h3 class="team-name">Sarah Putri</h3>
+                <div class="team-role">UI/UX Designer</div>
+                <p class="team-bio">Desainer kreatif yang memastikan pengalaman pengguna di website ini nyaman, modern, dan mudah digunakan.</p>
+                <div class="team-social">
+                    <a href="#" class="wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="ig" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="team-img-wrapper">
+                    <img src="https://ui-avatars.com/api/?name=Budi+Santoso&background=ff6b6b&color=fff&size=128" alt="Budi" class="team-img">
+                </div>
+                <h3 class="team-name">Budi Santoso</h3>
+                <div class="team-role">Content Creator</div>
+                <p class="team-bio">Penulis dan fotografer yang berkeliling Jawa Timur untuk menyajikan konten wisata terbaik untuk Anda.</p>
+                <div class="team-social">
+                    <a href="#" class="wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="ig" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="number">17+</div>
+                <div class="label">Destinasi Unggulan</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">38</div>
+                <div class="label">Kabupaten & Kota</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">24/7</div>
+                <div class="label">Support Wisata</div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-section">
+        <div class="footer-container">
+            
+            <div class="footer-col">
+                <h3><i class="fas fa-tree"></i> Wisata Jatim</h3>
+                <p data-lang="footer_desc">Platform informasi pariwisata terlengkap di Jawa Timur. Kami berkomitmen memperkenalkan keindahan alam dan budaya lokal ke mata dunia.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3 data-lang="footer_links">Jelajahi</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="destinasi.html">Destinasi</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="#">Event & Festival</a></li>
+                    <li><a href="#">Hotel & Penginapan</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3 data-lang="footer_contact">Hubungi Kami</h3>
+                <ul class="contact-info">
+                    <li><i class="fas fa-map-marker-alt"></i> Surabaya, Jawa Timur</li>
+                    <li><i class="fas fa-phone"></i> +62 31 1234 5678</li>
+                    <li><i class="fas fa-envelope"></i> info@wisatajatim.com</li>
+                    <li><i class="fas fa-clock"></i> Senin - Jumat: 08.00 - 16.00 WIB</li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3 data-lang="footer_gallery">Galeri Foto</h3>
+                <div class="footer-gallery">
+                    <img src="assets/gunung_bromo.jpg" alt="Bromo" title="Gunung_Bromo">
+                    <img src="assets/kawah_ijen.jpg" alt="Kawah Ijen" title="Kawah Ijen">
+                    <img src="assets/kota_malang.jpg" alt="Malang" title="Kota Malang">
+                    <img src="assets/gunung_semeru.jpg" alt="Semeru" title="Gunung Semeru">
+                    <img src="assets/kota_surabaya.jpg" alt="Surabaya" title="Kota Surabaya">
+                    <img src="assets/kota_batu.jpg" alt="Batu" title="Kota Batu">
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p data-lang="footer_copyright">© 2025 Wisata Jawa Timur Official. Dibuat dengan bangga untuk Indonesia.</p>
+        </div>
+    </footer>
+
+    <script src="lang.js"></script>
+    <script src="script_public.js"></script> 
+    <script>
+        // --- LOGIC UI & DATA ---
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            checkLoginStatus();
+        });
+
+        // --- UI FUNCTIONS (Navbar, Login, Theme) ---
+        function checkLoginStatus() {
+            const isLoggedIn = localStorage.getItem("userLoggedIn");
+            const loginBtn = document.getElementById("loginBtn");
+            const userProfile = document.getElementById("userProfile");
+
+            if (isLoggedIn === "true") {
+                if(loginBtn) loginBtn.style.display = "none";
+                if(userProfile) userProfile.style.display = "block";
+            } else {
+                if(loginBtn) loginBtn.style.display = "block";
+                if(userProfile) userProfile.style.display = "none";
+            }
+        }
+
+        function simulasiLogin(e) {
+            e.preventDefault(); 
+            localStorage.setItem("userLoggedIn", "true");
+            checkLoginStatus();
+            alert("Login Berhasil! Tampilan navbar berubah.");
+        }
+
+        function toggleProfile() {
+            const menu = document.getElementById("myProfileMenu");
+            menu.classList.toggle("show");
+        }
+
+        window.onclick = function(event) {
+            if (!event.target.closest('.user-dropdown')) {
+                const menu = document.getElementById("myProfileMenu");
+                if (menu && menu.classList.contains('show')) {
+                    menu.classList.remove('show');
+                }
+            }
+        }
+
+        function logoutUser() {
+            if(confirm("Apakah Anda yakin ingin Logout?")) {
+                localStorage.removeItem("userLoggedIn");
+                window.location.href = "index.html"; 
+            }
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const btnIcon = document.querySelector('#themeBtn i');
+            body.classList.toggle('dark-mode');
+
+            if (body.classList.contains('dark-mode')) {
+                btnIcon.classList.remove('fa-sun');
+                btnIcon.classList.add('fa-moon');
+                btnIcon.style.color = "#ffffff";
+            } else {
+                btnIcon.classList.remove('fa-moon');
+                btnIcon.classList.add('fa-sun');
+                btnIcon.style.color = "#facc15";
+            }
+        }
+
+        function changeLanguage(lang) {
+            const label = document.getElementById('currentLang');
+            if(lang === 'id') label.innerText = 'ID';
+            if(lang === 'en') label.innerText = 'EN';
+        }
+    </script>
+
+</body>
+</html>
